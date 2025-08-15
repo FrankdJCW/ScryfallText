@@ -1,5 +1,14 @@
 import requests
 
+EXCLUDED_NAMES = {"Mountain", "Swamp", "Plains", "Island", "Forest"}
+
+def is_excluded(card_name):
+    if card_name.startswith("Snow-Covered"):
+        return True
+    if card_name in EXCLUDED_NAMES:
+        return True
+    return False
+
 
 def load_properties(filename):
     props = {}
@@ -46,6 +55,8 @@ def main():
 
     seen = set()
     unique_cards = []
+
+    all_cards = [c for c in all_cards if not is_excluded(c)]
     for card in all_cards:
         if card not in seen:
             seen.add(card)
